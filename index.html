@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Ruben Dominguez, full-stack developer and UI/UX designer."
+    />
+    <title>Ruben Dominguez | Portfolio</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="portfolio">
+      <aside class="profile-panel" aria-label="Profile summary">
+        <header class="profile-header">
+          <img
+            class="profile-image"
+            src="assets/fotor31.png"
+            alt="Portrait of Ruben Dominguez"
+          />
+          <h1>Ruben Dominguez</h1>
+          <p class="position">Front-end Developer, UI/UX Designer</p>
+        </header>
+
+        <section class="profile-section">
+          <h2>Personal Information</h2>
+          <dl class="information-list" id="personal-information"></dl>
+        </section>
+
+        <section class="profile-section">
+          <h2>Languages</h2>
+          <div id="languages" class="language-list"></div>
+        </section>
+
+        <section class="profile-section">
+          <h2>Front End</h2>
+          <div id="frontend-skills" class="skill-list"></div>
+        </section>
+
+        <section class="profile-section">
+          <h2>Back End</h2>
+          <div id="backend-skills" class="skill-list"></div>
+        </section>
+
+        <section class="profile-section">
+          <h2>Other Skills</h2>
+          <ul id="other-skills" class="tag-list"></ul>
+        </section>
+
+        <nav class="social-links" aria-label="Social profiles" id="social-links"></nav>
+      </aside>
+
+      <div class="content-panel">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Hello, I am</p>
+            <h2>Discover my amazing art space!</h2>
+            <p class="typing" aria-live="polite">
+              <span id="typing-text"></span><span class="cursor" aria-hidden="true"></span>
+            </p>
+          </div>
+          <img
+            class="hero-portrait"
+            src="assets/fotor1.png"
+            alt="Ruben Dominguez illustration"
+          />
+        </section>
+
+        <section class="section-block" aria-labelledby="stats-heading">
+          <h2 class="visually-hidden" id="stats-heading">Career highlights</h2>
+          <div class="stats-grid" id="stats"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="services-heading">
+          <h2 id="services-heading">Services</h2>
+          <div class="card-grid" id="services"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="recommendations-heading">
+          <h2 id="recommendations-heading">Recommendations &amp; Achievements</h2>
+          <div class="card-grid recommendations-grid" id="recommendations"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="blog-heading">
+          <h2 id="blog-heading">Blog Posts</h2>
+          <div class="blog-list" id="blog-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="recommendation-dialog" aria-labelledby="dialog-name">
+      <button class="dialog-close" type="button" aria-label="Close recommendation">
+        &times;
+      </button>
+      <div id="dialog-content"></div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
