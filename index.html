@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio of Ruben Dominguez, full-stack developer and UI/UX designer."
+      content="Senior programmer analyst, full-stack software engineer, and software quality engineer."
     />
-    <title>Ruben Dominguez | Portfolio</title>
+    <title>Engineering Portfolio</title>
     <link rel="icon" href="favicon.ico" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -18,45 +18,35 @@
           <img
             class="profile-image"
             src="assets/fotor31.png"
-            alt="Portrait of Ruben Dominguez"
+            alt="Professional portrait"
           />
-          <h1>Ruben Dominguez</h1>
-          <p class="position">Front-end Developer, UI/UX Designer</p>
+          <h1>Engineering Portfolio</h1>
+          <p class="position">Senior Programmer Analyst</p>
+          <p class="profile-subtitle">Full-Stack Software Engineer<br />Software Quality Engineer</p>
         </header>
 
         <section class="profile-section">
-          <h2>Personal Information</h2>
-          <dl class="information-list" id="personal-information"></dl>
+          <h2>Professional Focus</h2>
+          <p class="summary-copy">Enterprise software, quality engineering, automation architecture, and developer productivity.</p>
         </section>
 
         <section class="profile-section">
-          <h2>Languages</h2>
-          <div id="languages" class="language-list"></div>
+          <h2>Core Skills</h2>
+          <ul id="core-skills" class="tag-list"></ul>
         </section>
 
         <section class="profile-section">
-          <h2>Front End</h2>
-          <div id="frontend-skills" class="skill-list"></div>
+          <h2>Technical Leadership</h2>
+          <ul id="leadership-skills" class="tag-list"></ul>
         </section>
 
-        <section class="profile-section">
-          <h2>Back End</h2>
-          <div id="backend-skills" class="skill-list"></div>
-        </section>
-
-        <section class="profile-section">
-          <h2>Other Skills</h2>
-          <ul id="other-skills" class="tag-list"></ul>
-        </section>
-
-        <nav class="social-links" aria-label="Social profiles" id="social-links"></nav>
       </aside>
 
       <div class="content-panel">
         <section class="hero">
           <div class="hero-copy">
-            <p class="eyebrow">Hello, I am</p>
-            <h2>Discover my amazing art space!</h2>
+            <p class="eyebrow">Senior Programmer Analyst</p>
+            <h2>Engineering software quality at enterprise scale</h2>
             <p class="typing" aria-live="polite">
               <span id="typing-text"></span><span class="cursor" aria-hidden="true"></span>
             </p>
@@ -64,7 +54,7 @@
           <img
             class="hero-portrait"
             src="assets/fotor1.png"
-            alt="Ruben Dominguez illustration"
+            alt="Professional portrait illustration"
           />
         </section>
 
@@ -73,29 +63,36 @@
           <div class="stats-grid" id="stats"></div>
         </section>
 
-        <section class="section-block" aria-labelledby="services-heading">
-          <h2 id="services-heading">Services</h2>
-          <div class="card-grid" id="services"></div>
+        <section class="section-block" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Professional Summary</h2>
+          <p class="summary-copy" id="professional-summary"></p>
+          <div class="highlight-grid" id="highlights"></div>
         </section>
 
-        <section class="section-block" aria-labelledby="recommendations-heading">
-          <h2 id="recommendations-heading">Recommendations &amp; Achievements</h2>
-          <div class="card-grid recommendations-grid" id="recommendations"></div>
+        <section class="section-block" aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Professional Experience</h2>
+          <div class="experience-list" id="experience"></div>
         </section>
 
-        <section class="section-block" aria-labelledby="blog-heading">
-          <h2 id="blog-heading">Blog Posts</h2>
+        <section class="section-block" aria-labelledby="education-heading">
+          <h2 id="education-heading">Education &amp; Recognition</h2>
+          <div class="education-grid" id="education"></div>
+          <article class="award-card">
+            <span class="award-icon" aria-hidden="true">★</span>
+            <div>
+              <h3>NextEra Energy CIO Award</h3>
+              <p>Two-time recipient for RubenReport and leadership in PlayCuke's architecture and adoption as a primary testing framework across multiple engineering teams.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="section-block" aria-labelledby="blogs-heading">
+          <h2 id="blogs-heading">Blog Posts</h2>
           <div class="blog-list" id="blog-list"></div>
         </section>
+
       </div>
     </main>
-
-    <dialog id="recommendation-dialog" aria-labelledby="dialog-name">
-      <button class="dialog-close" type="button" aria-label="Close recommendation">
-        &times;
-      </button>
-      <div id="dialog-content"></div>
-    </dialog>
 
     <script src="script.js"></script>
   </body>
