@@ -69,6 +69,37 @@ const education = [
   },
 ];
 
+const recommendations = [
+  {
+    name: "Stephen Wu",
+    title: "IT Technology Leader",
+    company: "NextEra Energy",
+    comment:
+      "Recognized for deep technical knowledge and for identifying meaningful improvements. A redesigned Salesforce approach cut execution time by more than 50% across CRM and LAND.",
+  },
+  {
+    name: "Israel Felhandler",
+    title: "IT Programmer Analyst",
+    company: "NextEra Energy",
+    comment:
+      "Praised for being consistently helpful and patient, sharing practical suggestions, and taking time to explain the benefits of different technical approaches.",
+  },
+  {
+    name: "Kenneth Hilgendorf",
+    title: "IT Senior Manager",
+    company: "NextEra Energy",
+    comment:
+      "Credited with redesigning parallel Salesforce regression execution. The CRM suite improved from about 2.5 hours to 1 hour, while the LAND suite dropped from about 1 hour 45 minutes to 35 minutes.",
+  },
+  {
+    name: "Stephen Wu",
+    title: "IT Technology Leader",
+    company: "NextEra Energy",
+    comment:
+      "Recognized for leading Salesforce CRM and LAND regression initiatives, mentoring peers through code design and reviews, and helping standardize modern reporting.",
+  },
+];
+
 const blogPosts = [
   ["Getting Started with HTML: A Beginner's Guide", "Jun 7 2024", "https://rubendguez.github.io/lets-code/pages/intro-to-html-basics.html"],
   ["Getting Started with Git: A Beginner's Guide to Version Control", "Jun 6 2024", "https://rubendguez.github.io/lets-code/pages/git-for-beginners.html"],
@@ -129,6 +160,17 @@ document.getElementById("education").innerHTML = education
       <p>${institution}</p>
       <time>${dates}</time>
       ${details ? `<p class="education-details">${details}</p>` : ""}
+    </article>
+  `)
+  .join("");
+
+document.getElementById("recommendations").innerHTML = recommendations
+  .map(({ name, title, company, comment }) => `
+    <article class="card recommendation-card">
+      <h3>${name}</h3>
+      <p class="recommendation-source">${title} · ${company}</p>
+      <p class="recommendation-excerpt">${comment}</p>
+      <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
     </article>
   `)
   .join("");
