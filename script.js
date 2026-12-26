@@ -1,29 +1,14 @@
-const personalInformation = [
-  { label: "College Degree", value: "Bachelor of Science in Information Technology" },
-  { label: "Country", value: "USA" },
-  { label: "State", value: "Florida" },
-  { label: "City", value: "Clermont" },
-  { label: "Age", value: String(calculateAge("1981-08-20")) },
+const coreSkills = [
+  "React", "TypeScript", "JavaScript (ES6+)", "Node.js", "Express.js",
+  "Java", "Spring Boot", "GraphQL", "REST APIs", "PostgreSQL", "MongoDB",
+  "SQL", "AWS (EC2, S3, RDS)", "GitHub Actions", "CI/CD", "Playwright",
+  "Cucumber (BDD)", "Selenium", "WebdriverIO", "Salesforce (JSForce, SOQL)",
+  "JWT / RBAC", "Tailwind CSS", "SonarQube",
 ];
 
-const languages = [
-  { name: "English", percentage: 85 },
-  { name: "Spanish", percentage: 100 },
-];
-
-const frontEndSkills = [
-  ["HTML", 90], ["CSS", 85], ["JavaScript", 90], ["React JS", 85],
-  ["Vue JS", 75], ["Angular", 70], ["Material UI", 85], ["Bootstrap", 80],
-];
-
-const backEndSkills = [
-  ["Express", 75], ["Python", 65], ["Java", 85], ["C#", 65],
-  ["PostgreSQL", 80], ["MySQL", 80], ["MongoDB", 85],
-];
-
-const otherSkills = [
-  "User Experience (UX)", "User Interface (UI)", "Visual Design",
-  "Web Animation Techniques", "Photoshop, Illustrator and Sketch", "SEO",
+const leadershipSkills = [
+  "Technical Leadership", "Mentoring", "Agile (Scrum / Kanban / XP)",
+  "Architecture", "Engineering Standards", "Developer Productivity",
 ];
 
 const socialLinks = [
@@ -34,13 +19,65 @@ const socialLinks = [
   ["X", "Twitter", "https://twitter.com/ArgenisDoming18/"],
 ];
 
-const services = [
-  ["Web Development", "Build responsive web applications using React, Redux, TypeScript, and C#."],
-  ["Automation Testing", "Create automated test scripts and maintain regression suites."],
-  ["Project Management", "Manage projects with Agile practices, sprint planning, and code reviews."],
-  ["Database Management", "Work with SQL and NoSQL databases and implement data persistence."],
-  ["CI/CD & DevOps", "Set up CI/CD pipelines and automate development workflows."],
-  ["Problem Solving", "Identify issues, troubleshoot systems, and improve performance."],
+const experience = [
+  {
+    role: "Senior Programmer Analyst",
+    company: "NextEra Energy",
+    location: "Juno Beach, FL",
+    dates: "April 2022 – Present",
+    highlights: [
+      "Lead design, architecture, and delivery of enterprise software quality engineering solutions for mission-critical Salesforce applications across multiple business organizations.",
+      "Architected PlayCuke, a Playwright, Cucumber, TypeScript, GitHub Actions, and Allure BDD automation framework. Standardized UI automation and enabled 10–12 engineers to build reusable tests.",
+      "Designed RubenReport, an engineering intelligence platform built with React, TypeScript, Node.js, Express, PostgreSQL, MongoDB, and AWS. It centralizes regression reports, quality metrics, AI-assisted analysis, and release insights for 15–20 engineers.",
+      "Built quality dashboards integrating GitHub Actions, SonarQube, internal APIs, and automation data to give leadership release-readiness, coverage, and pipeline-health visibility.",
+      "Developed AI-assisted workflows that surface recurring automation failure patterns and speed up root-cause analysis.",
+      "Built internal applications with JWT authentication and role-based access control; created Salesforce workflow, metadata, log-analysis, and test-data utilities using JSForce and SOQL.",
+      "Modernized legacy automation to Playwright/TypeScript, integrated quality gates into GitHub Actions, and mentored engineers through architecture documentation, testing strategies, standards, and onboarding guides.",
+    ],
+  },
+  {
+    role: "Full-Stack Software Developer",
+    company: "Viable Engineering",
+    location: "Orlando, FL",
+    dates: "October 2018 – April 2022",
+    highlights: [
+      "Designed and maintained full-stack applications with React, TypeScript, Node.js, Express, MongoDB, PostgreSQL, and GraphQL for clients across multiple industries.",
+      "Modernized legacy applications through large-scale refactoring, improving maintainability, scalability, and performance while reducing technical debt.",
+      "Built reusable component libraries, modular backend services, dashboards, reporting, and data-visualization platforms.",
+      "Developed secure REST and GraphQL services; optimized MongoDB and PostgreSQL schemas, indexes, and queries.",
+      "Deployed and maintained AWS applications with GitHub Actions pipelines, led code reviews, and mentored junior developers.",
+    ],
+  },
+  {
+    role: "Full-Stack Software Developer",
+    company: "Revature",
+    location: "Orlando, FL",
+    dates: "January 2015 – October 2018",
+    highlights: [
+      "Developed enterprise web applications with React, Java, Spring Boot, TypeScript, PostgreSQL, and REST APIs across the software development lifecycle.",
+      "Built automated testing solutions with Playwright, WebdriverIO, Selenium, and CI/CD to improve reliability and reduce regression effort.",
+      "Contributed to application architecture, AWS cloud integration, and secure software design within Agile teams.",
+    ],
+  },
+];
+
+const education = [
+  {
+    degree: "B.S., Information Technology",
+    institution: "University of Phoenix",
+    dates: "2015–2020",
+  },
+  {
+    degree: "Software Development Boot Camp",
+    institution: "University of Central Florida",
+    dates: "2024",
+    details: "Advanced full-stack development, React, Node.js/Express, REST APIs, and database design.",
+  },
+  {
+    degree: "A.S., Information Technology",
+    institution: "Everest University",
+    dates: "2012–2015",
+  },
 ];
 
 const recommendations = [
@@ -77,68 +114,67 @@ const blogPosts = [
   ["What's the reason behind Coding Best Practices?", "May 15 2024", "https://rubendguez.github.io/lets-code/pages/best-practices.html"],
 ];
 
-function calculateAge(birthDate) {
-  const today = new Date();
-  const birth = new Date(`${birthDate}T00:00:00`);
-  let age = today.getFullYear() - birth.getFullYear();
-  const monthDifference = today.getMonth() - birth.getMonth();
-  if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birth.getDate())) {
-    age--;
-  }
-  return age;
-}
-
-function progressMarkup(name, percentage) {
-  return `
-    <div class="progress-item">
-      <div class="progress-heading"><span>${name}</span><span>${percentage}%</span></div>
-      <div class="progress-track" role="progressbar" aria-label="${name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percentage}">
-        <div class="progress-value" style="width: ${percentage}%"></div>
-      </div>
-    </div>
-  `;
-}
-
-document.getElementById("personal-information").innerHTML = personalInformation
-  .map(({ label, value }) => `<div class="information-row"><dt>${label}</dt><dd>${value}</dd></div>`)
-  .join("");
-
-document.getElementById("languages").innerHTML = languages
-  .map(({ name, percentage }) => progressMarkup(name, percentage))
-  .join("");
-
-document.getElementById("frontend-skills").innerHTML = frontEndSkills
-  .map(([name, percentage]) => progressMarkup(name, percentage))
-  .join("");
-
-document.getElementById("backend-skills").innerHTML = backEndSkills
-  .map(([name, percentage]) => progressMarkup(name, percentage))
-  .join("");
-
-document.getElementById("other-skills").innerHTML = otherSkills
+document.getElementById("core-skills").innerHTML = coreSkills
   .map((skill) => `<li>${skill}</li>`)
+  .join("");
+
+document.getElementById("leadership-skills").innerHTML = leadershipSkills
+  .map((skill) => `<li>${skill}</li>`)
+  .join("");
+
+document.getElementById("stats").innerHTML = `
+  <div class="stat"><strong>10+</strong><span>Years of Experience</span></div>
+  <div class="stat"><strong>2×</strong><span>CIO Award Recipient</span></div>
+  <div class="stat"><strong>10–12</strong><span>Engineers enabled by PlayCuke</span></div>
+  <div class="stat"><strong>15–20</strong><span>Engineers supported by RubenReport</span></div>
+`;
+
+document.getElementById("professional-summary").textContent =
+  "Full-stack software engineer and software quality engineer with 10+ years of experience delivering enterprise software, developer platforms, automation frameworks, and quality engineering initiatives in highly regulated environments. Architect of platforms adopted across multiple engineering teams at NextEra Energy, and two-time CIO Award recipient for innovation in software quality, automation architecture, and developer productivity.";
+
+document.getElementById("highlights").innerHTML = `
+  <article class="highlight-card">
+    <h3>PlayCuke</h3>
+    <p>Enterprise BDD automation framework that standardized reusable UI testing across engineering teams.</p>
+    <span>Playwright · Cucumber · TypeScript · GitHub Actions · Allure</span>
+  </article>
+  <article class="highlight-card">
+    <h3>RubenReport</h3>
+    <p>Engineering intelligence platform consolidating regression reporting, quality metrics, AI-assisted analysis, and release insights.</p>
+    <span>React · Node.js · PostgreSQL · MongoDB · AWS</span>
+  </article>
+`;
+
+document.getElementById("experience").innerHTML = experience
+  .map(({ role, company, location, dates, highlights }) => `
+    <article class="experience-entry">
+      <div class="experience-heading">
+        <div>
+          <h3>${role}</h3>
+          <p class="company">${company} <span>· ${location}</span></p>
+        </div>
+        <time>${dates}</time>
+      </div>
+      <ul>${highlights.map((highlight) => `<li>${highlight}</li>`).join("")}</ul>
+    </article>
+  `)
+  .join("");
+
+document.getElementById("education").innerHTML = education
+  .map(({ degree, institution, dates, details }) => `
+    <article class="education-card">
+      <h3>${degree}</h3>
+      <p>${institution}</p>
+      <time>${dates}</time>
+      ${details ? `<p class="education-details">${details}</p>` : ""}
+    </article>
+  `)
   .join("");
 
 document.getElementById("social-links").innerHTML = socialLinks
   .map(([shortName, name, url]) =>
     `<a href="${url}" target="_blank" rel="noreferrer" aria-label="${name}" title="${name}">${shortName}</a>`
   )
-  .join("");
-
-document.getElementById("stats").innerHTML = `
-  <div class="stat"><strong>3+</strong><span>Years of Experience</span></div>
-  <div class="stat"><strong>13+</strong><span>Completed Projects</span></div>
-  <div class="stat"><strong>2</strong><span>Happy Customers</span></div>
-  <div class="stat"><strong>${recommendations.length}</strong><span>Recommendations</span></div>
-`;
-
-document.getElementById("services").innerHTML = services
-  .map(([title, description]) => `
-    <article class="card">
-      <h3>${title}</h3>
-      <p>${description}</p>
-    </article>
-  `)
   .join("");
 
 const recommendationDialog = document.getElementById("recommendation-dialog");
@@ -199,10 +235,10 @@ document.getElementById("blog-list").innerHTML = blogPosts
 
 const typingText = document.getElementById("typing-text");
 const phrases = [
-  "I build iOS and Android applications.",
-  "I build web interfaces.",
-  "I build automation tools.",
-  "I build design mockups.",
+  "I architect enterprise quality platforms.",
+  "I build scalable automation frameworks.",
+  "I turn engineering data into release insights.",
+  "I help teams ship reliable software.",
 ];
 let phraseIndex = 0;
 let characterIndex = 0;
