@@ -11,19 +11,10 @@ const leadershipSkills = [
   "Architecture", "Engineering Standards", "Developer Productivity",
 ];
 
-const socialLinks = [
-  ["in", "LinkedIn", "https://www.linkedin.com/in/argenis-dominguez/"],
-  ["GH", "GitHub", "https://github.com/RubenDguez"],
-  ["FB", "Facebook", "https://www.facebook.com/argenis.dgz.2008/"],
-  ["IG", "Instagram", "https://www.instagram.com/argenis.dominguez/?hl=en"],
-  ["X", "Twitter", "https://twitter.com/ArgenisDoming18/"],
-];
-
 const experience = [
   {
     role: "Senior Programmer Analyst",
     company: "NextEra Energy",
-    location: "Juno Beach, FL",
     dates: "April 2022 – Present",
     highlights: [
       "Lead design, architecture, and delivery of enterprise software quality engineering solutions for mission-critical Salesforce applications across multiple business organizations.",
@@ -38,7 +29,6 @@ const experience = [
   {
     role: "Full-Stack Software Developer",
     company: "Viable Engineering",
-    location: "Orlando, FL",
     dates: "October 2018 – April 2022",
     highlights: [
       "Designed and maintained full-stack applications with React, TypeScript, Node.js, Express, MongoDB, PostgreSQL, and GraphQL for clients across multiple industries.",
@@ -51,7 +41,6 @@ const experience = [
   {
     role: "Full-Stack Software Developer",
     company: "Revature",
-    location: "Orlando, FL",
     dates: "January 2015 – October 2018",
     highlights: [
       "Developed enterprise web applications with React, Java, Spring Boot, TypeScript, PostgreSQL, and REST APIs across the software development lifecycle.",
@@ -69,7 +58,7 @@ const education = [
   },
   {
     degree: "Software Development Boot Camp",
-    institution: "University of Central Florida",
+    institution: "Technical Training",
     dates: "2024",
     details: "Advanced full-stack development, React, Node.js/Express, REST APIs, and database design.",
   },
@@ -77,33 +66,6 @@ const education = [
     degree: "A.S., Information Technology",
     institution: "Everest University",
     dates: "2012–2015",
-  },
-];
-
-const recommendations = [
-  {
-    name: "Stephen Wu",
-    title: "IT Technology Leader",
-    company: "NextEra Energy",
-    comment: "Ruben demonstrates passion and mastery in his tech stack, identifying areas of improvement for the team. He tested, optimized and designed a new approach for the Salesforce platform that reduced execution times by over 50% on both CRM and LAND modules.",
-  },
-  {
-    name: "Israel Felhandler",
-    title: "IT Programmer Analyst",
-    company: "NextEra Energy",
-    comment: "Ruben is amazing. He is always eager to help and has incredible patience. He goes out of his way not only to provide suggestions, but to show and teach the benefits of different approaches.",
-  },
-  {
-    name: "Kenneth Hilgendorf",
-    title: "IT Senior Manager",
-    company: "NextEra Energy",
-    comment: "Ruben led updates to the NextEra Salesforce regression suite and DevOps solution. He redesigned the architecture of parallel execution, improving CRM regression from about 2.5 hours to 1 hour and LAND regression from 1 hour 45 minutes to 35 minutes.",
-  },
-  {
-    name: "Stephen Wu",
-    title: "IT Technology Leader",
-    company: "NextEra Energy",
-    comment: "Argenis has been a vital component to major initiatives, leading Salesforce CRM and LAND regression work and mentoring peers on code design, reviews, and modern reporting solutions.",
   },
 ];
 
@@ -146,12 +108,12 @@ document.getElementById("highlights").innerHTML = `
 `;
 
 document.getElementById("experience").innerHTML = experience
-  .map(({ role, company, location, dates, highlights }) => `
+  .map(({ role, company, dates, highlights }) => `
     <article class="experience-entry">
       <div class="experience-heading">
         <div>
           <h3>${role}</h3>
-          <p class="company">${company} <span>· ${location}</span></p>
+          <p class="company">${company}</p>
         </div>
         <time>${dates}</time>
       </div>
@@ -170,59 +132,6 @@ document.getElementById("education").innerHTML = education
     </article>
   `)
   .join("");
-
-document.getElementById("social-links").innerHTML = socialLinks
-  .map(([shortName, name, url]) =>
-    `<a href="${url}" target="_blank" rel="noreferrer" aria-label="${name}" title="${name}">${shortName}</a>`
-  )
-  .join("");
-
-const recommendationDialog = document.getElementById("recommendation-dialog");
-const dialogContent = document.getElementById("dialog-content");
-
-document.getElementById("recommendations").innerHTML = recommendations
-  .map((recommendation, index) => `
-    <article class="card recommendation-card" tabindex="0" role="button" data-recommendation="${index}" aria-label="Read full recommendation from ${recommendation.name}">
-      <h3>${recommendation.name}</h3>
-      <p class="company">${recommendation.title} · ${recommendation.company}</p>
-      <p class="recommendation-excerpt">${recommendation.comment}</p>
-      <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
-    </article>
-  `)
-  .join("");
-
-function openRecommendation(index) {
-  const recommendation = recommendations[index];
-  dialogContent.innerHTML = `
-    <h2 id="dialog-name">${recommendation.name}</h2>
-    <p class="company">${recommendation.title} · ${recommendation.company}</p>
-    <p>${recommendation.comment}</p>
-    <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
-  `;
-  if (typeof recommendationDialog.showModal === "function") {
-    recommendationDialog.showModal();
-  } else {
-    recommendationDialog.setAttribute("open", "");
-  }
-}
-
-document.querySelectorAll("[data-recommendation]").forEach((card) => {
-  card.addEventListener("click", () => openRecommendation(card.dataset.recommendation));
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openRecommendation(card.dataset.recommendation);
-    }
-  });
-});
-
-document.querySelector(".dialog-close").addEventListener("click", () => {
-  recommendationDialog.close();
-});
-
-recommendationDialog.addEventListener("click", (event) => {
-  if (event.target === recommendationDialog) recommendationDialog.close();
-});
 
 document.getElementById("blog-list").innerHTML = blogPosts
   .map(([title, published, url]) => `
