@@ -138,7 +138,7 @@ document.getElementById("highlights").innerHTML = `
   </article>
 `;
 
-document.getElementById("experience").innerHTML = experience
+document.getElementById("experience-list").innerHTML = experience
   .map(({ role, company, dates, highlights }) => `
     <article class="experience-entry">
       <div class="experience-heading">
@@ -164,7 +164,7 @@ document.getElementById("education").innerHTML = education
   `)
   .join("");
 
-document.getElementById("recommendations").innerHTML = recommendations
+document.getElementById("recommendation-cards").innerHTML = recommendations
   .map(({ name, title, company, comment }) => `
     <article class="card recommendation-card">
       <h3>${name}</h3>
@@ -216,4 +216,10 @@ function typePhrase() {
   setTimeout(typePhrase, delay);
 }
 
-typePhrase();
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (prefersReducedMotion.matches) {
+  typingText.textContent = phrases[0];
+} else {
+  typePhrase();
+}
