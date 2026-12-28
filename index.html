@@ -5,60 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Senior programmer analyst, full-stack software engineer, and software quality engineer."
+      content="Ruben Dominguez is a full-stack software engineer and quality engineering leader building enterprise software and automation platforms."
     />
-    <title>Engineering Portfolio</title>
+    <title>Ruben Dominguez — Software Engineering Portfolio</title>
     <link rel="icon" href="favicon.ico" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="portfolio">
-      <aside class="profile-panel" aria-label="Profile summary">
-        <header class="profile-header">
-          <img
-            class="profile-image"
-            src="assets/fotor31.png"
-            alt="Professional portrait"
-          />
-          <h1>Engineering Portfolio</h1>
-          <p class="position">Senior Programmer Analyst</p>
-          <p class="profile-subtitle">Full-Stack Software Engineer<br />Software Quality Engineer</p>
-        </header>
-
-        <section class="profile-section">
-          <h2>Professional Focus</h2>
-          <p class="summary-copy">Enterprise software, quality engineering, automation architecture, and developer productivity.</p>
-        </section>
-
-        <section class="profile-section">
-          <h2>Core Skills</h2>
-          <ul id="core-skills" class="tag-list"></ul>
-        </section>
-
-        <section class="profile-section">
-          <h2>Technical Leadership</h2>
-          <ul id="leadership-skills" class="tag-list"></ul>
-        </section>
-
-      </aside>
+      <header class="site-header">
+        <a class="wordmark" href="#top" aria-label="Ruben Dominguez, home">RD<span>.</span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#featured-work">Featured work</a>
+          <a href="#experience">Experience</a>
+          <a href="#recommendations">Recommendations</a>
+        </nav>
+        <a class="header-link" href="#blogs">Writing <span aria-hidden="true">↗</span></a>
+      </header>
 
       <div class="content-panel">
-        <section class="hero">
+        <section class="hero" id="top">
+          <div class="hero-backdrop" aria-hidden="true"></div>
+          <div class="hero-glow" aria-hidden="true"></div>
           <div class="hero-copy">
-            <p class="eyebrow">Senior Programmer Analyst</p>
-            <h2>Engineering software quality at enterprise scale</h2>
+            <p class="eyebrow"><span class="status-dot"></span> Senior Programmer Analyst · Florida</p>
+            <h1>Building software<br />that moves<br /><span>teams forward.</span></h1>
+            <p class="hero-description">I’m Ruben Dominguez — a full-stack engineer and quality engineering leader turning complex systems into better ways to build.</p>
             <p class="typing" aria-live="polite">
               <span id="typing-text"></span><span class="cursor" aria-hidden="true"></span>
             </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#featured-work">Explore my work <span aria-hidden="true">↓</span></a>
+              <a class="button button-secondary" href="#experience">View experience <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <img
-            class="hero-portrait"
-            src="assets/fotor1.png"
-            alt="Professional portrait illustration"
-          />
+          <div class="hero-art">
+            <div class="portrait-orbit" aria-hidden="true"></div>
+            <img class="hero-portrait" src="assets/fotor31.png" alt="Illustrated portrait of Ruben Dominguez" />
+            <p class="portrait-note"><span>10+</span> years building<br />for the long run</p>
+          </div>
+          <a class="scroll-cue" href="#career-highlights" aria-label="Scroll to career highlights"><span></span> Scroll to explore</a>
         </section>
 
-        <section class="section-block" aria-labelledby="stats-heading">
+        <section class="section-block stats-section" id="career-highlights" aria-labelledby="stats-heading">
           <h2 class="visually-hidden" id="stats-heading">Career highlights</h2>
           <div class="stats-grid" id="stats"></div>
         </section>
@@ -66,12 +55,13 @@
         <section class="section-block" aria-labelledby="summary-heading">
           <h2 id="summary-heading">Professional Summary</h2>
           <p class="summary-copy" id="professional-summary"></p>
+          <h3 class="subsection-heading" id="featured-work">Selected work</h3>
           <div class="highlight-grid" id="highlights"></div>
         </section>
 
-        <section class="section-block" aria-labelledby="experience-heading">
+        <section class="section-block" id="experience" aria-labelledby="experience-heading">
           <h2 id="experience-heading">Professional Experience</h2>
-          <div class="experience-list" id="experience"></div>
+          <div class="experience-list" id="experience-list"></div>
         </section>
 
         <section class="section-block" aria-labelledby="education-heading">
@@ -86,12 +76,20 @@
           </article>
         </section>
 
-        <section class="section-block" aria-labelledby="recommendations-heading">
+        <section class="section-block" id="recommendations" aria-labelledby="recommendations-heading">
           <h2 id="recommendations-heading">Recommendations</h2>
-          <div class="card-grid recommendations-grid" id="recommendations"></div>
+          <div class="card-grid recommendations-grid" id="recommendation-cards"></div>
         </section>
 
-        <section class="section-block" aria-labelledby="blogs-heading">
+        <section class="section-block" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical toolkit</h2>
+          <h3 class="subsection-heading">Engineering</h3>
+          <ul id="core-skills" class="tag-list"></ul>
+          <h3 class="subsection-heading">Leadership</h3>
+          <ul id="leadership-skills" class="tag-list"></ul>
+        </section>
+
+        <section class="section-block" id="blogs" aria-labelledby="blogs-heading">
           <h2 id="blogs-heading">Blog Posts</h2>
           <div class="blog-list" id="blog-list"></div>
         </section>
